@@ -5,28 +5,17 @@ from pathlib import Path
 
 from ollama import chat
 
-# ============================================================
-# CONFIG
-# ============================================================
 
 MODEL_NAME = "gemma4:e2b"
 
 DATASET_ROOT = Path("dataset")
 
 CATEGORIES = [
-    "pattern_recognition",
-    "spatial_awareness",
-    "logical_reasoning",
-    "analytical_reasoning"
+    "logical_reasoning"
 ]
 
-# Change to None for full dataset
-TEST_LIMIT = 2
+TEST_LIMIT = None  
 
-
-# ============================================================
-# GENERATE HINT
-# ============================================================
 
 def generate_hint(image_path: str, question: dict) -> str:
 
@@ -39,6 +28,9 @@ Topic: {question.get("topic", "")}
 
 Question:
 {question.get("question_text", "")}
+
+Explanation:
+{question.get("explanation", "")}
 
 Generate ONE short hint.
 
@@ -80,10 +72,6 @@ Rules:
 
     return hint.strip()
 
-
-# ============================================================
-# PROCESS CATEGORY
-# ============================================================
 
 def process_category(category_name: str):
 
@@ -207,10 +195,6 @@ def process_category(category_name: str):
     print(f"Output File : {output_file}")
     print(f"Hints Saved : {len(hints)}")
 
-
-# ============================================================
-# MAIN
-# ============================================================
 
 if __name__ == "__main__":
 
